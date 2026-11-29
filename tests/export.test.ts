@@ -1,16 +1,29 @@
 // tests/export.test.ts — Export format tests
+<<<<<<< HEAD
 // Validates CSV and JSON export (FR-XPT-01 to FR-XPT-04)
 import { describe, expect, it } from "vitest";
 import { toCSV, toJSON, csvFilename, jsonFilename } from "@/lib/export";
+=======
+// Validates CSV and JSON export (FR-XPT-01 to FR-XPT-04, FR-CMP-05)
+import { describe, expect, it } from "vitest";
+import { toCSV, toJSON, csvFilename, jsonFilename, compareToCSV } from "@/lib/export";
+>>>>>>> origin/main
 import { investigations, environments } from "@/lib/data";
 import type { ExplorerState } from "@/lib/explorer";
 
 const defaultWeights = { iss: 0.5, moon: 0.5, rover: 0, mars: 0 };
 const defaultState: ExplorerState = {
+<<<<<<< HEAD
   pillar: [],
   fuel: [],
   facility: [],
   gravity: [],
+=======
+  pillar: null,
+  fuel: null,
+  facility: null,
+  gravity: null,
+>>>>>>> origin/main
   o2min: null,
   o2max: null,
   psimin: null,
@@ -19,6 +32,10 @@ const defaultState: ExplorerState = {
   sort: "score",
   dir: "desc",
   weights: defaultWeights,
+<<<<<<< HEAD
+=======
+  group: false,
+>>>>>>> origin/main
 };
 
 describe("toCSV", () => {
@@ -120,14 +137,22 @@ describe("toJSON", () => {
   it("includes filters and weights (FR-XPT-03)", () => {
     const state: ExplorerState = {
       ...defaultState,
+<<<<<<< HEAD
       pillar: ["ignition"],
+=======
+      pillar: "detection",
+>>>>>>> origin/main
       o2min: 18,
       weights: { iss: 0.7, moon: 0.3, rover: 0, mars: 0 },
     };
     const json = toJSON([investigations[0]], environments, state.weights, state);
     const data = JSON.parse(json);
     
+<<<<<<< HEAD
     expect(data.filters.pillar).toEqual(["ignition"]);
+=======
+    expect(data.filters.pillar).toBe("detection");
+>>>>>>> origin/main
     expect(data.filters.o2min).toBe(18);
     expect(data.weights.iss).toBe(0.7);
     expect(data.weights.moon).toBe(0.3);
@@ -190,3 +215,60 @@ describe("filename generators", () => {
     expect(Math.abs(parseInt(csvTs) - parseInt(jsonTs))).toBeLessThan(100);
   });
 });
+<<<<<<< HEAD
+=======
+
+describe("compareToCSV", () => {
+  it("exports compare view with field rows (FR-CMP-05)", () => {
+    const records = investigations.slice(0, 3);
+    const csv = compareToCSV(records);
+    const lines = csv.split("\r\n");
+
+    expect(lines.length).toBeGreaterThan(10); // At least header + several field rows
+
+    // Check header
+    const headers = lines[0].split(",");
+    expect(headers[0]).toBe("Field");
+    expect(headers.length).toBe(4); // Field + 3 investigations
+
+    // Check it includes some key fields
+    expect(csv).toContain("Full name");
+    expect(csv).toContain("Pillar");
+    expect(csv).toContain("Fuels");
+    expect(csv).toContain("Oxygen % (min-max)");
+  });
+
+  it("returns empty string for no records (FR-CMP-05)", () => {
+    const csv = compareToCSV([]);
+    expect(csv).toBe("");
+  });
+
+  it("includes all key fields in compare export", () => {
+    const records = investigations.slice(0, 2);
+    const csv = compareToCSV(records);
+
+    // Check all required fields are present
+    expect(csv).toContain("Full name");
+    expect(csv).toContain("Pillar");
+    expect(csv).toContain("Facility");
+    expect(csv).toContain("Objective");
+    expect(csv).toContain("Fuels");
+    expect(csv).toContain("Oxygen % (min-max)");
+    expect(csv).toContain("Pressure psi (min-max)");
+    expect(csv).toContain("Gravity regime");
+    expect(csv).toContain("Variables varied");
+    expect(csv).toContain("Sources count");
+  });
+
+  it("escapes CSV cells properly in compare export", () => {
+    const testRecord = {
+      ...investigations[0],
+      objective: 'Test "quotes" and, commas',
+    };
+    const csv = compareToCSV([testRecord]);
+
+    // Should quote and escape the objective field
+    expect(csv).toContain('"Test ""quotes"" and, commas"');
+  });
+});
+>>>>>>> origin/main
