@@ -1,29 +1,16 @@
 // tests/export.test.ts — Export format tests
-<<<<<<< HEAD
-// Validates CSV and JSON export (FR-XPT-01 to FR-XPT-04)
-import { describe, expect, it } from "vitest";
-import { toCSV, toJSON, csvFilename, jsonFilename } from "@/lib/export";
-=======
 // Validates CSV and JSON export (FR-XPT-01 to FR-XPT-04, FR-CMP-05)
 import { describe, expect, it } from "vitest";
 import { toCSV, toJSON, csvFilename, jsonFilename, compareToCSV } from "@/lib/export";
->>>>>>> origin/main
 import { investigations, environments } from "@/lib/data";
 import type { ExplorerState } from "@/lib/explorer";
 
 const defaultWeights = { iss: 0.5, moon: 0.5, rover: 0, mars: 0 };
 const defaultState: ExplorerState = {
-<<<<<<< HEAD
-  pillar: [],
-  fuel: [],
-  facility: [],
-  gravity: [],
-=======
   pillar: null,
   fuel: null,
   facility: null,
   gravity: null,
->>>>>>> origin/main
   o2min: null,
   o2max: null,
   psimin: null,
@@ -32,10 +19,7 @@ const defaultState: ExplorerState = {
   sort: "score",
   dir: "desc",
   weights: defaultWeights,
-<<<<<<< HEAD
-=======
   group: false,
->>>>>>> origin/main
 };
 
 describe("toCSV", () => {
@@ -137,22 +121,14 @@ describe("toJSON", () => {
   it("includes filters and weights (FR-XPT-03)", () => {
     const state: ExplorerState = {
       ...defaultState,
-<<<<<<< HEAD
-      pillar: ["ignition"],
-=======
       pillar: "detection",
->>>>>>> origin/main
       o2min: 18,
       weights: { iss: 0.7, moon: 0.3, rover: 0, mars: 0 },
     };
     const json = toJSON([investigations[0]], environments, state.weights, state);
     const data = JSON.parse(json);
     
-<<<<<<< HEAD
-    expect(data.filters.pillar).toEqual(["ignition"]);
-=======
     expect(data.filters.pillar).toBe("detection");
->>>>>>> origin/main
     expect(data.filters.o2min).toBe(18);
     expect(data.weights.iss).toBe(0.7);
     expect(data.weights.moon).toBe(0.3);
@@ -215,8 +191,6 @@ describe("filename generators", () => {
     expect(Math.abs(parseInt(csvTs) - parseInt(jsonTs))).toBeLessThan(100);
   });
 });
-<<<<<<< HEAD
-=======
 
 describe("compareToCSV", () => {
   it("exports compare view with field rows (FR-CMP-05)", () => {
@@ -271,4 +245,3 @@ describe("compareToCSV", () => {
     expect(csv).toContain('"Test ""quotes"" and, commas"');
   });
 });
->>>>>>> origin/main
